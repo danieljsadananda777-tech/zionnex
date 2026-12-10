@@ -48,7 +48,7 @@ export const siteConfig = {
    *  'mailto'     — no service: opens the visitor's own email app with the message pre-filled.
    */
   contactForm: {
-    provider: 'formsubmit' as 'formsubmit' | 'web3forms' | 'formspree' | 'mailto',
+    provider: 'web3forms' as 'formsubmit' | 'web3forms' | 'formspree' | 'mailto',
     web3formsAccessKey: '78d8d2be-3af5-48dc-85f8-b08658cb482a',
     formspreeId: '',
   },

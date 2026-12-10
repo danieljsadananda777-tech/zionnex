@@ -72,7 +72,7 @@ export default function ContactForm() {
         </label>
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-white">Phone</span>
-          <input type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} className={inputCls} placeholder="+91 ..." pattern="[0-9+()\-\s]{7,20}" />
+          <input type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} className={inputCls} placeholder="+91 ..." pattern="[0-9+\(\)\s\-]{7,20}" />
         </label>
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-white">Subject <span className="text-cyan">*</span></span>
