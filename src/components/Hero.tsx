@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Code2, Activity, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, AppWindow, GraduationCap, Sparkles, TrendingUp, Workflow } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { siteConfig } from '../data/siteConfig';
 import SmartImage from './SmartImage';
@@ -23,6 +23,18 @@ function Floating({ className, delay = 0, distance = 12, duration = 6, children 
     >
       {children}
     </motion.div>
+  );
+}
+
+function FeatureCard({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
+  return (
+    <div className="glass flex items-center gap-2.5 rounded-2xl p-3 shadow-2xl shadow-black/30 sm:gap-3 sm:p-4">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan/15 text-cyan">{icon}</span>
+      <div className="min-w-0">
+        <p className="text-[11px] font-bold leading-tight text-white sm:text-[13px]">{title}</p>
+        <p className="mt-0.5 text-[10px] leading-snug text-mist/65 sm:text-[11px]">{text}</p>
+      </div>
+    </div>
   );
 }
 
@@ -54,52 +66,19 @@ function TechComposition() {
 
       {/* floating interface cards */}
       <Floating className="left-0 top-[8%] w-[50%] sm:w-[42%]" delay={0}>
-        <div className="glass rounded-2xl p-3.5 shadow-2xl shadow-black/30 sm:p-4">
-          <div className="flex items-center gap-2 text-[11px] font-semibold text-mist/80 sm:text-xs">
-            <Code2 size={14} className="text-cyan" /> build.ts
-          </div>
-          <pre className="mt-2.5 overflow-hidden font-mono text-[10px] leading-relaxed text-mist/90 sm:text-[11.5px]">
-<span className="text-cyan">const</span> future = <span className="text-electric">build</span>({'{'}{'\n'}  ideas, <span className="text-sky-300">purpose</span>{'\n'}{'}'});
-          </pre>
-        </div>
+        <FeatureCard icon={<GraduationCap size={18} />} title="Campus Software" text="Learning, made simpler" />
       </Floating>
 
-      <Floating className="right-0 top-[20%] w-[44%] sm:w-[36%]" delay={1.2} distance={14} duration={7}>
-        <div className="glass rounded-2xl p-3.5 shadow-2xl shadow-black/30 sm:p-4">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-mist/80 sm:text-xs">
-            <span className="flex items-center gap-1.5"><Activity size={14} className="text-cyan" /> Activity</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_2px_rgba(52,211,153,0.7)]" />
-          </div>
-          <div className="mt-3 flex h-12 items-end gap-1.5 sm:h-14">
-            {[40, 65, 45, 80, 60, 95, 75].map((h, i) => (
-              <span key={i} className="flex-1 rounded-t bg-gradient-to-t from-brand to-cyan" style={{ height: `${h}%`, opacity: 0.55 + i * 0.06 }} />
-            ))}
-          </div>
-        </div>
+      <Floating className="right-0 top-[20%] w-[46%] sm:w-[40%]" delay={1.2} distance={14} duration={7}>
+        <FeatureCard icon={<AppWindow size={18} />} title="Web & Mobile Apps" text="Built around your users" />
       </Floating>
 
-      <Floating className="bottom-[10%] left-[4%] w-[50%] sm:w-[40%]" delay={0.6} distance={10} duration={6.5}>
-        <div className="glass flex items-center gap-3 rounded-2xl p-3.5 shadow-2xl shadow-black/30 sm:p-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
-            <CheckCircle2 size={18} />
-          </span>
-          <div className="min-w-0">
-            <p className="text-[11px] font-bold leading-tight text-white sm:text-xs">Deployment ready</p>
-            <p className="text-[10px] text-mist/60 sm:text-[11px]">All checks passed</p>
-          </div>
-        </div>
+      <Floating className="bottom-[10%] left-[4%] w-[50%] sm:w-[42%]" delay={0.6} distance={10} duration={6.5}>
+        <FeatureCard icon={<Workflow size={18} />} title="Smart Workflows" text="Less manual work" />
       </Floating>
 
-      <Floating className="bottom-[4%] right-[2%] w-[46%] sm:w-[38%]" delay={1.8} distance={12} duration={8}>
-        <div className="glass rounded-2xl p-3.5 shadow-2xl shadow-black/30 sm:p-4">
-          <div className="flex items-center gap-2 text-[11px] font-semibold text-mist/80 sm:text-xs">
-            <ShieldCheck size={14} className="text-cyan" /> Secure &amp; scalable
-          </div>
-          <div className="mt-3 space-y-2">
-            <span className="block h-1.5 w-full rounded-full bg-white/10"><span className="block h-full w-4/5 rounded-full bg-gradient-to-r from-brand to-cyan" /></span>
-            <span className="block h-1.5 w-full rounded-full bg-white/10"><span className="block h-full w-3/5 rounded-full bg-gradient-to-r from-brand to-cyan" /></span>
-          </div>
-        </div>
+      <Floating className="bottom-[4%] right-[2%] w-[48%] sm:w-[42%]" delay={1.8} distance={12} duration={8}>
+        <FeatureCard icon={<TrendingUp size={18} />} title="Ready to Grow" text="Scales as you do" />
       </Floating>
 
       {/* geometric accents */}
