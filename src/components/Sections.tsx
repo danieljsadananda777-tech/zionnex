@@ -69,6 +69,29 @@ export function AboutSection({ withLink = true }: { withLink?: boolean }) {
           })}
         </div>
       </div>
+      {/* Our foundation */}
+      <div className={`${container} relative mt-20`}>
+        <Reveal>
+          <div className="bg-navy-glow relative overflow-hidden rounded-[32px] px-6 py-14 text-center ring-1 ring-cyan/20 sm:px-12">
+            <div className="grid-lines absolute inset-0" aria-hidden />
+            <div className="relative mx-auto max-w-3xl">
+              <p className="eyebrow text-cyan">Our Foundation • Our Purpose</p>
+              <h3 className="text-gradient mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">Let Your Light Shine.</h3>
+              <figure className="mt-8">
+                <blockquote className="text-lg italic leading-relaxed text-mist sm:text-2xl">
+                  “Let your light shine before others, that they may see your good deeds and glorify your Father in heaven.”
+                </blockquote>
+                <figcaption className="mt-4 text-sm font-bold text-cyan">Matthew 5:16 (NIV)</figcaption>
+              </figure>
+              <div className="mx-auto mt-10 h-px w-24 bg-gradient-to-r from-transparent via-cyan to-transparent" aria-hidden />
+              <h4 className="mt-10 text-xl font-bold text-white sm:text-2xl">Innovation With Purpose. Progress With Grace.</h4>
+              <p className="mt-4 leading-relaxed text-mist/80 sm:text-lg">
+                We believe the knowledge, creativity and opportunities entrusted to us by God should be used to build meaningful solutions, empower people and contribute positively to society. All glory belongs to Him.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }
